@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akash Bansal | Portfolio</title>
+
+  <style>
+    /* CSS reset: removes browser default spacing so our layout is predictable. */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* CSS variables: reusable colors and values for the whole page. */
+    :root {
+      --bg: #0b1020;
+      --panel: #11182b;
+      --panel-soft: #182238;
+      --text: #eef4ff;
+      --muted: #a9b7d0;
+      --blue: #4da3ff;
+      --cyan: #61e4ff;
+      --line: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Base page styles: font, colors, and smooth scrolling. */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(77, 163, 255, 0.18), transparent 34rem),
+        linear-gradient(135deg, #0b1020 0%, #111827 55%, #07111f 100%);
+      line-height: 1.6;
+    }
+
+    /* Layout helper: keeps content centered and readable on wide screens. */
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header and navigation: stays visible while scrolling. */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 32, 0.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--cyan);
+    }
+
+    /* Hero section: the first impression with a short intro and actions. */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 48px;
+      min-height: calc(100vh - 72px);
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(2.6rem, 8vw, 5.8rem);
+      line-height: 0.98;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Buttons: shared styles for links that should look clickable. */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--panel-soft);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus {
+      transform: translateY(-2px);
+      border-color: rgba(97, 228, 255, 0.72);
+      background: #1d2c49;
+    }
+
+    .button.primary {
+      color: #06101f;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+    }
+
+    /* Profile panel: a simple visual element beside the hero text. */
+    .profile-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 24, 43, 0.78);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-top {
+      height: 110px;
+      background:
+        linear-gradient(135deg, rgba(77, 163, 255, 0.95), rgba(97, 228, 255, 0.72)),
+        #4da3ff;
+    }
+
+    .profile-content {
+      padding: 28px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 96px;
+      height: 96px;
+      margin-top: -76px;
+      margin-bottom: 20px;
+      border: 4px solid var(--panel);
+      border-radius: 50%;
+      color: #06101f;
+      background: var(--cyan);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .profile-content h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .profile-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Main content sections: shared spacing and headings. */
+    section {
+      padding: 78px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* About section: simple blocks for biography, interests, and skills. */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-box,
+    .project-card,
+    .contact-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 24, 43, 0.72);
+      box-shadow: var(--shadow);
+    }
+
+    .about-box {
+      padding: 24px;
+    }
+
+    .about-box h3 {
+      margin-bottom: 12px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+    }
+
+    .about-box.featured {
+      grid-column: 1 / -1;
+    }
+
+    .bio-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      color: var(--muted);
+      list-style-position: inside;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 8px 12px;
+      border: 1px solid rgba(77, 163, 255, 0.38);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(77, 163, 255, 0.1);
+      font-size: 0.92rem;
+    }
+
+    /* Project cards: repeatable blocks for your work. */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      min-height: 260px;
+      padding: 22px;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(77, 163, 255, 0.72);
+    }
+
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      color: #06101f;
+      background: var(--blue);
+      font-weight: 900;
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .project-card a {
+      color: var(--cyan);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Contact section: form fields visitors can fill out. */
+    .contact-box {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 24px;
+      padding: 28px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-row label {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      font: inherit;
+      outline: none;
+    }
+
+    .form-row textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(97, 228, 255, 0.16);
+    }
+
+    .form-message {
+      min-height: 24px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Footer: small final line at the bottom of the page. */
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Responsive design: changes layout on tablets and phones. */
+    @media (max-width: 850px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .hero,
+      .about-grid,
+      .projects-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 56px 0;
+      }
+
+      .contact-box {
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .button {
+        width: 100%;
+      }
+
+      .button {
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header: navigation links help visitors jump to each page section. -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="#home">Akash<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: the top section introduces who you are and what you do. -->
+    <section id="home" class="container hero">
+      <div>
+        <p class="eyebrow">Personal Portfolio</p>
+        <h1>Hello, I am <span>Akash Bansal</span>.</h1>
+        <p>
+          I am learning web development and building clean, useful websites.
+          This portfolio is a simple place to introduce myself, show projects,
+          and help people contact me.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button" href="mailto:akash@example.com">Email Me</a>
+        </div>
+      </div>
+
+      <!-- Profile panel: a visual summary card for quick scanning. -->
+      <aside class="profile-panel" aria-label="Profile summary">
+        <div class="profile-top"></div>
+        <div class="profile-content">
+          <div class="avatar" aria-hidden="true">AB</div>
+          <h2>Beginner Web Developer</h2>
+          <p>Focused on HTML, CSS, JavaScript, and learning by building real projects.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>3</strong>
+              <span>Projects</span>
+            </div>
+            <div class="stat">
+              <strong>5+</strong>
+              <span>Skills</span>
+            </div>
+            <div class="stat">
+              <strong>1</strong>
+              <span>Goal</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About: a short bio plus a list of skills you are learning. -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About Me</h2>
+          <p>A quick introduction you can edit as your experience grows.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-box featured">
+            <h3>My Bio</h3>
+            <p>
+              I am starting my journey as a web developer and building projects
+              to understand how real websites are made. I enjoy learning by
+              experimenting, improving small details, and turning ideas into
+              pages that feel clear and useful.
+            </p>
+            <ul class="bio-list">
+              <li>I am currently practicing HTML, CSS, and JavaScript.</li>
+              <li>I like clean layouts, dark themes, and simple user experiences.</li>
+              <li>My goal is to keep building projects and grow into a confident developer.</li>
+            </ul>
+          </div>
+
+          <div class="about-box">
+            <h3>What I Enjoy</h3>
+            <p>
+              I enjoy solving problems, learning new tools, and creating pages
+              that look polished on both desktop and mobile screens.
+            </p>
+          </div>
+
+          <div class="about-box">
+            <h3>Skills I Am Building</h3>
+            <ul class="skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Responsive Design</li>
+              <li>Git</li>
+              <li>Problem Solving</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects: replace these examples with your own work over time. -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Projects</h2>
+          <p>Small projects are the best way to practice and show progress.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">01</div>
+            <h3>Personal Portfolio</h3>
+            <p>A one-page website built with HTML, CSS, and JavaScript to introduce myself.</p>
+            <a href="#home">View project</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">02</div>
+            <h3>Task Tracker</h3>
+            <p>A simple app idea for adding tasks, marking them done, and practicing JavaScript.</p>
+            <a href="#contact">Coming soon</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">03</div>
+            <h3>Weather Card</h3>
+            <p>A practice project for displaying weather details in a clean, responsive layout.</p>
+            <a href="#contact">Coming soon</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact: gives visitors a form so they can send a message. -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Let us build something.</h2>
+            <p>
+              Want to say hello or share an opportunity? Fill out this form.
+              For now, it shows a friendly message on the page instead of
+              sending data to a server.
+            </p>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button class="button primary" type="submit">Send Message</button>
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: JavaScript updates the year automatically. -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Akash Bansal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* JavaScript section: runs after the page loads. */
+
+    /* This puts the current year in the footer automatically. */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* This adds a tiny animation when project cards enter the page. */
+    const cards = document.querySelectorAll(".project-card");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(16px)";
+      card.style.transition = "opacity 500ms ease, transform 500ms ease";
+      observer.observe(card);
+    });
+
+    /* This makes the contact form respond without leaving the page. */
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formMessage.textContent = "Thanks! Your message is ready. Add a backend later to send it for real.";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
